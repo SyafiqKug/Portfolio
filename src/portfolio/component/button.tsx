@@ -29,12 +29,12 @@ export const Button: React.FC<ButtonProps> = ({
   title,
 }) => {
   const classNameNew = twMerge(
-    "text-orange-400 bg-slate-800 hover:text-white hover:bg-orange-500 hover:text-black focus:outline-none focus:bg-orange-500 focus:text-black font-medium rounded-lg text-xs px-5 py-0.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center",
+    "text-orange-400 bg-slate-800 hover:text-white hover:bg-orange-500 hover:text-black focus:outline-none focus:bg-orange-500 focus:text-black font-medium rounded-lg text-xs px-5 py-0.5 text-center flex items-center justify-center",
     className
   );
 
   const className1New = twMerge(
-    "text-orange-400 bg-slate-900 hover:text-white focus:outline-none focus:bg-orange-500 focus:text-black font-medium rounded-full w-auto text-sm p-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center",
+    "text-orange-400 bg-slate-900 hover:text-white focus:outline-none focus:bg-orange-500 focus:text-black font-medium rounded-full w-auto text-sm p-2 text-center flex items-center justify-center",
     className1
   );
 

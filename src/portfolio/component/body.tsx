@@ -14,8 +14,12 @@ import {
 import { FaGithub } from "react-icons/fa";
 import { RiSpeakFill } from "react-icons/ri";
 import SkillCloud from "@/component/skill";
+import IntegrationsPreview from "@/portfolio/component/integrations-preview";
+import { useLanguageMode } from "@/portfolio/language";
 
 const Body: React.FC = () => {
+  const languageMode = useLanguageMode();
+  const isMalay = languageMode === "ms";
   const images = [
     "/images/saya1.jpg",
     "/images/saya2.jpg",
@@ -151,11 +155,7 @@ const Body: React.FC = () => {
             </div>
 
             <div className="mt-4 max-w-[95%] text-base font-semibold leading-tight tracking-wider text-white sm:max-w-2xl sm:text-sm md:max-w-4xl md:text-base md:tracking-wider xl:max-w-6xl">
-              This is my personal resume and portfolio, showcasing my journey as
-              a Fullstack Developer and UI/UX Designer. It highlights my
-              background, technical skills, and selected projects, reflecting my
-              passion for building modern, efficient, and user-centered digital
-              experiences.
+              {isMalay ? "Ini ialah resume dan portfolio peribadi saya yang memaparkan perjalanan saya sebagai Pembangun Fullstack dan Pereka UI/UX. Ia mengetengahkan latar belakang, kemahiran teknikal dan projek terpilih, serta minat saya membina pengalaman digital yang moden, cekap dan berpusatkan pengguna." : <>This is my personal resume and portfolio, showcasing my journey as a Fullstack Developer and UI/UX Designer. It highlights my background, technical skills, and selected projects, reflecting my passion for building modern, efficient, and user-centered digital experiences.</>}
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@ const Body: React.FC = () => {
               {/* Contact area */}
               <div className="w-full md:">
                 <div className="text-[clamp(0.5rem,5vw,1.2rem)] font-bold tracking-tight uppercase leading-5 text-slate-700">
-                  Contact
+                  {isMalay ? "Hubungi" : "Contact"}
                 </div>
 
                 <div className="h-[3px] w-full bg-slate-700 rounded-l-full" />
@@ -268,7 +268,7 @@ const Body: React.FC = () => {
               {/* Language area */}
               <div className="w-full md:">
                 <div className="text-[clamp(0.5rem,5vw,1.2rem)] font-bold tracking-tight uppercase leading-5 text-slate-700">
-                  Language
+                  {isMalay ? "Bahasa" : "Language"}
                 </div>
 
                 <div className="h-[3px] w-full bg-slate-700 rounded-l-full" />
@@ -279,7 +279,7 @@ const Body: React.FC = () => {
                       <RiSpeakFill className="h-[clamp(0.5rem,5vw,1rem)] w-[clamp(0.5rem,5vw,1rem)]" />
                     </div>
                     <span className="text-[clamp(0.8rem,5vw,1rem)] font-medium tracking-tighter xl:tracking-widest">
-                      English – Intermediate
+                      {isMalay ? "Inggeris – Pertengahan" : "English – Intermediate"}
                     </span>
                   </div>
 
@@ -288,7 +288,7 @@ const Body: React.FC = () => {
                       <RiSpeakFill className="h-[clamp(0.5rem,5vw,1rem)] w-[clamp(0.5rem,5vw,1rem)]" />
                     </div>
                     <span className="text-[clamp(0.8rem,5vw,1rem)] font-medium tracking-tighter xl:tracking-widest">
-                      Bahasa Melayu – Native
+                      {isMalay ? "Bahasa Melayu – Asli" : "Bahasa Melayu – Native"}
                     </span>
                   </div>
                 </div>
@@ -297,7 +297,7 @@ const Body: React.FC = () => {
             {/* Skill area */}
             <div className="w-full sm:w-1/2 sm:pl-5 md:w-full md:pl-0">
               <div className="text-[clamp(0.5rem,5vw,1.2rem)] font-bold tracking-tight uppercase leading-5 text-slate-700">
-                Skill / Tools
+                {isMalay ? "Kemahiran / Alat" : "Skill / Tools"}
               </div>
 
               <div className="h-[3px] w-full bg-slate-700 rounded-l-full" />
@@ -317,100 +317,95 @@ const Body: React.FC = () => {
               className={`${aboutMe ? "bg-sky-900 text-orange-400 font-semibold" : "bg-sky-300 font-semibold"} hover:bg-sky-500 hover:text-black flex flex-row items-center justify-center py-1 px-3 rounded-full border-2 border-slate-700 gap-2`}
             >
               <IoPersonCircle className="h-5 md:h-6 w-5 md:w-6" />
-              <div>About Me</div>
+              <div>{isMalay ? "Tentang Saya" : "About Me"}</div>
             </button>
           </div>
           <div className="mt-4 w-full min-h-0 md:flex-1 overflow-hidden rounded-lg border-2 border-slate-700" >
-            <div className="h-full min-h-0 w-full overflow-y-auto overflow-x-hidden overscroll-contain bg-[#ececec]" >
-              <div className="w-full flex flex-col p-1 md:p-2 md:pt-6 gap-2 bg-[#ececec]">
+            <div data-portfolio-surface className="h-full min-h-0 w-full overflow-y-auto overflow-x-hidden overscroll-contain bg-[#ececec]" >
+              <div data-portfolio-surface className="w-full flex flex-col p-1 md:p-2 md:pt-6 gap-2 bg-[#ececec]">
                 {/* Title */}
                 <div className="rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                   <h2 className="text-[calc(5vh-5px)] font-bold tracking-wider text-slate-800">
-                    Designing Beyond the Screen
+                    {isMalay ? "Mereka Bentuk Melangkaui Skrin" : "Designing Beyond the Screen"}
                   </h2>
                   <p className="mt-2 w-full leading-tight text-slate-600 text-[calc(2.8vh-5px)]">
-                    From architecture to digital systems, my journey has always
-                    been rooted in structure, usability, and how people
-                    experience what is built around them, shaping the way I
-                    approach both design and development today.
+                    {isMalay ? "Daripada seni bina kepada sistem digital, perjalanan saya sentiasa berakar pada struktur, kebolehgunaan dan cara manusia mengalami sesuatu yang dibina di sekeliling mereka." : <>From architecture to digital systems, my journey has always been rooted in structure, usability, and how people experience what is built around them, shaping the way I approach both design and development today.</>}
                   </p>
                 </div>
 
                 {/* Core Highlights */}
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
-                  <div className="rounded-2xl border border-slate-300 bg-white px-4 py-4 shadow-sm">
+                  <div className="highlight-design rounded-2xl border border-sky-200 bg-sky-50 px-4 py-4 shadow-sm">
                     <div className="w-full flex flex-row items-center justify-between">
                       <div className=" text-[calc(2.5vh-5px)] tracking-tight font-bold text-slate-800">
-                        Design Thinking
+                        {isMalay ? "Pemikiran Reka Bentuk" : "Design Thinking"}
                       </div>
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700 border border-sky-500">
                         <IoColorPaletteOutline className="h-[calc(4vh-5px)] w-[calc(4vh-5px)] p-1" />
                       </div>
                     </div>
                     <p className="mt-1 text-[calc(2.2vh-5px)] leading-snug text-slate-600">
-                      Strong foundation in structure, flow, and user-centered
-                      design, focused on intuitive and clear user experiences.
+                      {isMalay ? "Asas yang kukuh dalam struktur, aliran dan reka bentuk berpusatkan pengguna untuk pengalaman yang intuitif dan jelas." : <>Strong foundation in structure, flow, and user-centered design, focused on intuitive and clear user experiences.</>}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-300 bg-white px-4 py-4 shadow-sm">
+                  <div className="highlight-fullstack rounded-2xl border border-orange-200 bg-orange-50 px-4 py-4 shadow-sm">
                     <div className="w-full flex flex-row items-center justify-between">
                       <div className=" text-[calc(2.5vh-5px)] tracking-tight font-bold text-slate-800">
-                        Fullstack Development
+                        {isMalay ? "Pembangunan Fullstack" : "Fullstack Development"}
                       </div>
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600 border border-orange-400">
                         <IoCodeSlashOutline className="h-[calc(4vh-5px)] w-[calc(4vh-5px)] p-1" />
                       </div>
                     </div>
                     <p className="mt-1 text-[calc(2.2vh-5px)] leading-snug text-slate-600">
-                      Building practical and scalable systems with modern web
-                      technologies, focused on performance and usability.
+                      {isMalay ? "Membina sistem praktikal dan berskala menggunakan teknologi web moden, dengan fokus pada prestasi dan kebolehgunaan." : <>Building practical and scalable systems with modern web technologies, focused on performance and usability.</>}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-300 bg-white px-4 py-4 shadow-sm">
+                  <div className="highlight-uiux rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-4 shadow-sm">
                     <div className="w-full flex flex-row items-center justify-between">
                       <div className=" text-[calc(2.5vh-5px)] tracking-tight font-bold text-slate-800">
-                        UI/UX Focus
+                        {isMalay ? "Fokus UI/UX" : "UI/UX Focus"}
                       </div>
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-500">
                         <IoPhonePortraitOutline className="h-[calc(4vh-5px)] w-[calc(4vh-5px)] p-1" />
                       </div>
                     </div>
                     <p className="mt-1 text-[calc(2.2vh-5px)] leading-snug text-slate-600">
-                      Turning complex workflows into clear, responsive, and
-                      usable experiences for better user interaction.
+                      {isMalay ? "Menjadikan aliran kerja kompleks lebih jelas, responsif dan mudah digunakan untuk interaksi pengguna yang lebih baik." : <>Turning complex workflows into clear, responsive, and usable experiences for better user interaction.</>}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-300 bg-white px-4 py-4 shadow-sm">
+                  <div className="highlight-leadership rounded-2xl border border-violet-200 bg-violet-50 px-4 py-4 shadow-sm">
                     <div className="w-full flex flex-row items-center justify-between">
                       <div className=" text-[calc(2.5vh-5px)] tracking-tight font-bold text-slate-800">
-                        Leadership
+                        {isMalay ? "Kepimpinan" : "Leadership"}
                       </div>
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 border border-violet-500">
                         <IoPeopleOutline className="h-[calc(4vh-5px)] w-[calc(4vh-5px)] p-1" />
                       </div>
                     </div>
                     <p className="mt-1 text-[calc(2.2vh-5px)] leading-snug text-slate-600">
-                      Leading junior developers while working directly with
-                      clients and project needs.
+                      {isMalay ? "Membimbing pembangun junior sambil bekerja secara langsung dengan pelanggan dan keperluan projek." : <>Leading junior developers while working directly with clients and project needs.</>}
                     </p>
                   </div>
                 </div>
+
+                <IntegrationsPreview />
 
                 {/* Section 1 */}
                 <div className="flex flex-col gap-2 lg:flex-row">
                   {/* Text */}
                   <div className="w-full sm:w-1/3 md:w-1/4 rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
-                      Present
+                      {isMalay ? "Semasa" : "Present"}
                     </p>
                     <h3 className="mb-3 text-[calc(3.5vh-5px)]  font-bold text-slate-800">
-                      Current Identity
+                      {isMalay ? "Identiti Semasa" : "Current Identity"}
                     </h3>
                     <p className="text-[calc(2.5vh-5px)] leading-snug text-slate-700">
-                      I am a Fullstack Developer with a design driven mindset,
+                      {isMalay ? "Saya ialah Pembangun Fullstack dengan minda berteraskan reka bentuk. Saya membina sistem yang intuitif, berskala dan praktikal untuk pengguna sebenar, dengan menggabungkan pembangunan dan pemikiran UI/UX. Matlamat saya adalah menghasilkan penyelesaian yang tersusun, boleh dipercayai dan berguna dalam kehidupan seharian." : <>I am a Fullstack Developer with a design driven mindset,
                       focused on building systems that are intuitive, scalable,
                       and practical for real users. I combine development with
                       UI/UX thinking to ensure that every solution is not only
@@ -420,7 +415,7 @@ const Body: React.FC = () => {
                       systems, I focus on creating applications that balance
                       technical performance with user experience. My goal is to
                       deliver solutions that are structured, reliable, and
-                      genuinely useful in everyday use.
+                      genuinely useful in everyday use.</>}
                     </p>
                   </div>
 
@@ -451,7 +446,7 @@ const Body: React.FC = () => {
 
                           <div className="absolute bottom-4 right-4 z-10 max-w-[75%] rounded-xl bg-black/50 px-4 py-2 text-right backdrop-blur-sm">
                             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">
-                              Project
+                              {isMalay ? "Projek" : "Project"}
                             </p>
                             <h4 className="text-sm font-bold text-white md:text-base">
                               {currentIdentityImages[transitionIndex]?.title}
@@ -465,7 +460,7 @@ const Body: React.FC = () => {
                                   key={index}
                                   type="button"
                                   onClick={() => setTransitionIndex(index)}
-                                  aria-label={`Go to transition image ${index + 1}`}
+                                  aria-label={isMalay ? `Pergi ke imej peralihan ${index + 1}` : `Go to transition image ${index + 1}`}
                                   className={`h-2 rounded-full transition-all ${
                                     transitionIndex === index
                                       ? "w-5 bg-white"
@@ -480,11 +475,10 @@ const Body: React.FC = () => {
                         <div className="flex h-full w-full flex-col items-center justify-center text-center text-slate-500">
                           <IoImagesOutline className="mb-3 h-9 w-9" />
                           <p className="text-sm font-semibold">
-                            Transition Picture 1
+                            {isMalay ? "Imej Peralihan 1" : "Transition Picture 1"}
                           </p>
                           <p className="mt-1 max-w-xs text-xs leading-6">
-                            Place your portrait, workspace, UI preview, or
-                            personal visual here.
+                            {isMalay ? "Letakkan potret, ruang kerja, pratonton UI atau visual peribadi anda di sini." : "Place your portrait, workspace, UI preview, or personal visual here."}
                           </p>
                         </div>
                       )}
@@ -495,10 +489,10 @@ const Body: React.FC = () => {
                 {/* Section 2 */}
                 {/* <div className="rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
-                    Foundation
+                    {isMalay ? "Asas" : "Foundation"}
                   </p>
                   <h3 className="mb-3 text-[calc(3.5vh-5px)] font-bold text-slate-800">
-                    Background Before IT
+                    {isMalay ? "Latar Belakang Sebelum IT" : "Background Before IT"}
                   </h3>
                   <p className="text-[calc(2.5vh-5px)] leading-snug text-slate-700">
                     Before moving into software, my background was in
@@ -544,7 +538,7 @@ const Body: React.FC = () => {
 
                           <div className="absolute bottom-4 right-4 z-10 max-w-[75%] rounded-xl bg-black/50 px-4 py-2 text-right backdrop-blur-sm">
                             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">
-                              Project
+                              {isMalay ? "Projek" : "Project"}
                             </p>
                             <h4 className="text-sm font-bold text-white md:text-base">
                               {transitionImages[transitionIndex]?.title}
@@ -558,7 +552,7 @@ const Body: React.FC = () => {
                                   key={index}
                                   type="button"
                                   onClick={() => setTransitionIndex(index)}
-                                  aria-label={`Go to transition image ${index + 1}`}
+                                  aria-label={isMalay ? `Pergi ke imej peralihan ${index + 1}` : `Go to transition image ${index + 1}`}
                                   className={`h-2 rounded-full transition-all ${
                                     transitionIndex === index
                                       ? "w-5 bg-white"
@@ -573,11 +567,10 @@ const Body: React.FC = () => {
                         <div className="flex h-full w-full flex-col items-center justify-center text-center text-slate-500">
                           <IoImagesOutline className="mb-3 h-9 w-9" />
                           <p className="text-sm font-semibold">
-                            Transition Picture 2
+                            {isMalay ? "Imej Peralihan 2" : "Transition Picture 2"}
                           </p>
                           <p className="mt-1 max-w-xs text-xs leading-6">
-                            Place your architecture, Photoshop, coding, or
-                            project transition visual here.
+                            {isMalay ? "Letakkan visual peralihan seni bina, Photoshop, pengekodan atau projek anda di sini." : "Place your architecture, Photoshop, coding, or project transition visual here."}
                           </p>
                         </div>
                       )}
@@ -587,13 +580,13 @@ const Body: React.FC = () => {
                   {/* Text */}
                   <div className="w-full sm:w-1/3 md:w-1/2 rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
-                      Foundation
+                      {isMalay ? "Asas" : "Foundation"}
                     </p>
                     <h3 className="mb-3 text-[calc(3.5vh-5px)] font-bold text-slate-800">
-                      Background Before IT
+                      {isMalay ? "Latar Belakang Sebelum IT" : "Background Before IT"}
                     </h3>
                     <p className="text-[calc(2.5vh-5px)] leading-snug text-slate-700">
-                      Before moving into software, my background was in
+                      {isMalay ? "Sebelum memasuki bidang perisian, latar belakang saya ialah seni bina, dalaman dan reka bentuk. Pengalaman itu membentuk cara saya berfikir tentang struktur, kejelasan dan cara pengguna bergerak dalam sesuatu pengalaman. Hari ini, saya membawa pemikiran yang sama ke dalam pembangunan perisian untuk membina sistem yang tersusun, intuitif dan bermakna." : <>Before moving into software, my background was in
                       architecture, interior, and design. That experience shaped
                       how I think about structure, clarity, and how people move
                       through an experience. It taught me that every element
@@ -604,7 +597,7 @@ const Body: React.FC = () => {
                       are structured, intuitive, and meaningful for real users.
                       I pay attention to how users interact with each part of a
                       system, ensuring the experience feels clear, consistent,
-                      and easy to navigate across different platforms.
+                      and easy to navigate across different platforms.</>}
                     </p>
                   </div>
                 </div>
@@ -613,13 +606,13 @@ const Body: React.FC = () => {
                   {/* Text */}
                   <div className="w-full sm:w-1/3 md:w-1/4 rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
-                      Transition
+                      {isMalay ? "Peralihan" : "Transition"}
                     </p>
                     <h3 className="mb-3 text-[calc(3.5vh-5px)]  font-bold text-slate-800">
-                      From Design Thinking to Digital Systems
+                      {isMalay ? "Daripada Pemikiran Reka Bentuk kepada Sistem Digital" : "From Design Thinking to Digital Systems"}
                     </h3>
                     <p className="text-[calc(2.5vh-5px)] leading-snug text-slate-700">
-                      Over time, my design thinking naturally evolved into
+                      {isMalay ? "Lama-kelamaan, pemikiran reka bentuk saya berkembang kepada kerja digital. Saya menggunakan prinsip struktur dan aliran pengguna dalam antara muka, reka bentuk sistem dan pembangunan fullstack untuk menghasilkan penyelesaian yang jelas, praktikal dan berfokuskan pengguna." : <>Over time, my design thinking naturally evolved into
                       digital work, where I began applying principles of
                       structure and user flow into interfaces, system design,
                       and fullstack development. I focus on creating solutions
@@ -630,7 +623,7 @@ const Body: React.FC = () => {
                       background in architecture, visual design, and software
                       development allows me to approach problems from both
                       technical and user perspectives, helping me build systems
-                      that are structured, practical, and user-focused
+                      that are structured, practical, and user-focused</>}
                     </p>
                   </div>
 
@@ -661,7 +654,7 @@ const Body: React.FC = () => {
 
                           <div className="absolute bottom-4 right-4 z-10 max-w-[75%] rounded-xl bg-black/50 px-4 py-2 text-right backdrop-blur-sm">
                             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">
-                              Project
+                              {isMalay ? "Projek" : "Project"}
                             </p>
                             <h4 className="text-sm font-bold text-white md:text-base">
                               {transitionIdentityImages[transitionIndex]?.title}
@@ -675,7 +668,7 @@ const Body: React.FC = () => {
                                   key={index}
                                   type="button"
                                   onClick={() => setTransitionIndex(index)}
-                                  aria-label={`Go to transition image ${index + 1}`}
+                                  aria-label={isMalay ? `Pergi ke imej peralihan ${index + 1}` : `Go to transition image ${index + 1}`}
                                   className={`h-2 rounded-full transition-all ${
                                     transitionIndex === index
                                       ? "w-5 bg-white"
@@ -690,11 +683,10 @@ const Body: React.FC = () => {
                         <div className="flex h-full w-full flex-col items-center justify-center text-center text-slate-500">
                           <IoImagesOutline className="mb-3 h-9 w-9" />
                           <p className="text-sm font-semibold">
-                            Transition Picture 1
+                            {isMalay ? "Imej Peralihan 1" : "Transition Picture 1"}
                           </p>
                           <p className="mt-1 max-w-xs text-xs leading-6">
-                            Place your portrait, workspace, UI preview, or
-                            personal visual here.
+                            {isMalay ? "Letakkan potret, ruang kerja, pratonton UI atau visual peribadi anda di sini." : "Place your portrait, workspace, UI preview, or personal visual here."}
                           </p>
                         </div>
                       )}
@@ -705,16 +697,16 @@ const Body: React.FC = () => {
                 {/* Quote */}
                 <div className="rounded-2xl border border-slate-300 bg-gradient-to-r from-slate-800 to-slate-700 px-5 py-6 text-center shadow-sm">
                   <p className="text-[calc(4vh-6px)] font-semibold italic leading-8 tracking-wide text-white">
-                    “Users shouldn&apos;t have to think, the Design should
-                    already understand them.”
+                    {isMalay ? "“Pengguna tidak sepatutnya perlu berfikir; reka bentuk seharusnya sudah memahami mereka.”" : <>“Users shouldn&apos;t have to think, the Design should
+                    already understand them.”</>}
                   </p>
                   <p className="text-[calc(2vh-3px)] text-slate-400 mt-1 leading-tight">
-                    A good design removes friction by anticipating user needs,
+                    {isMalay ? "Reka bentuk yang baik mengurangkan geseran dengan menjangka keperluan pengguna melalui struktur, petunjuk visual dan aliran yang intuitif." : <>A good design removes friction by anticipating user needs,
                     allowing them to interact with the system effortlessly
                     without stopping to think. It guides actions naturally
                     through clear structure, visual cues, and intuitive flow,
                     creating an experience that feels smooth, familiar, and easy
-                    to use.
+                    to use.</>}
                   </p>
                 </div>
               </div>
