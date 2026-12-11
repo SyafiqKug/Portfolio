@@ -36,6 +36,7 @@ const languageCodes: Record<LanguageMode, string> = {
 
 const Navbar: React.FC = () => {
   const [isClickedAboutMe, setIsClickedAboutMe] = useState(false);
+  const [isClickedProject, setIsClickedProject] = useState(false);
   const [isClickedResume, setIsClickedResume] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
@@ -95,6 +96,7 @@ const Navbar: React.FC = () => {
     if (homeSection) {
       homeSection.scrollIntoView({ behavior: "smooth" });
       setIsClickedAboutMe(false);
+      setIsClickedProject(false);
     }
   };
 
@@ -105,6 +107,18 @@ const Navbar: React.FC = () => {
     if (aboutSection) {
       aboutSection.scrollIntoView({ behavior: "smooth" });
       setIsClickedAboutMe(true);
+      setIsClickedProject(false);
+    }
+  };
+
+  const handleScrollToProjects = () => {
+    const projectsSection = document.getElementById("projects");
+    setIsMobileMenuOpen(false);
+
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: "smooth" });
+      setIsClickedAboutMe(false);
+      setIsClickedProject(true);
     }
   };
 
@@ -292,6 +306,18 @@ const Navbar: React.FC = () => {
 
           <button
             type="button"
+            onClick={handleScrollToProjects}
+            className={`bg-transparent p-0 text-base font-medium hover:bg-transparent focus:bg-transparent lg:text-sm ${
+              isClickedProject
+                ? "font-bold text-orange-400 hover:text-orange-600 focus:text-orange-400"
+                : "text-orange-700 hover:text-orange-600 focus:text-orange-400"
+            }`}
+          >
+            {languageMode === "ms" ? "Projek" : "Project"}
+          </button>
+
+          <button
+            type="button"
             onClick={handleToDownloadResume}
             className={`bg-transparent p-0 text-base font-medium hover:bg-transparent focus:bg-transparent lg:text-sm ${
               isClickedResume
@@ -356,6 +382,15 @@ const Navbar: React.FC = () => {
               }`}
             >
               {languageMode === "ms" ? "Tentang Saya" : "About Me"}
+            </button>
+
+            <button
+              onClick={handleScrollToProjects}
+              className={`text-3xl font-semibold ${
+                isClickedProject ? "text-orange-400" : "text-white"
+              }`}
+            >
+              {languageMode === "ms" ? "Projek" : "Project"}
             </button>
 
             <button

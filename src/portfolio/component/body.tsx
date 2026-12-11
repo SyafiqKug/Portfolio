@@ -43,17 +43,6 @@ const Body: React.FC = () => {
     },
   ];
 
-  const transitionIdentityImages = [
-    {
-      src: "/projectImage/emr.png",
-      title: "EMR.ai – Healthcare System",
-    },
-    {
-      src: "/projectImage/ezdrive.png",
-      title: "EzDrive – Driving School System",
-    },
-  ];
-
   const transitionImages = [
     { src: "/archimage/archimage1.jpg", title: "" },
     { src: "/archimage/archimage2.jpg", title: "" },
@@ -81,6 +70,7 @@ const Body: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [aboutMe, setAboutMe] = useState(true);
   const [transitionIndex, setTransitionIndex] = useState(0);
+  const [identityIndex, setIdentityIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const email = "syafiqrazak669@gmail.com";
@@ -392,12 +382,10 @@ const Body: React.FC = () => {
                   </div>
                 </div>
 
-                <IntegrationsPreview />
-
                 {/* Section 1 */}
-                <div className="flex flex-col gap-2 lg:flex-row">
+                <div className="grid grid-cols-1 gap-2 lg:grid-cols-4">
                   {/* Text */}
-                  <div className="w-full sm:w-1/3 md:w-1/4 rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
+                  <div className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm lg:col-span-1">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
                       {isMalay ? "Semasa" : "Present"}
                     </p>
@@ -419,8 +407,12 @@ const Body: React.FC = () => {
                     </p>
                   </div>
 
+                  <div className="w-full lg:col-span-3">
+                    <IntegrationsPreview />
+                  </div>
+
                   {/* Transition Picture 1 */}
-                  <div className="w-full sm:w-2/3 md:w-3/4 rounded-2xl border border-slate-300 bg-white overflow-hidden shadow-sm">
+                  <div className="hidden">
                     <div
                       className="relative w-full min-h-full overflow-hidden rounded-xl bg-slate-100"
                       onMouseEnter={() => setIsPaused(true)}
@@ -602,7 +594,7 @@ const Body: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2 lg:flex-row">
+                <div id="projects" className="flex flex-col gap-2 lg:flex-row">
                   {/* Text */}
                   <div className="w-full sm:w-1/3 md:w-1/4 rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
@@ -634,10 +626,10 @@ const Body: React.FC = () => {
                       onMouseEnter={() => setIsPaused(true)}
                       onMouseLeave={() => setIsPaused(false)}
                     >
-                      {transitionIdentityImages &&
-                      transitionIdentityImages.length > 0 ? (
+                      {currentIdentityImages &&
+                      currentIdentityImages.length > 0 ? (
                         <>
-                          {transitionIdentityImages.map((item, index) => (
+                          {currentIdentityImages.map((item, index) => (
                             <Image
                               key={`${item.src}-${index}`}
                               src={item.src}
@@ -645,7 +637,7 @@ const Body: React.FC = () => {
                               fill
                               sizes="100vw"
                               className={`absolute inset-0 object-cover transition-opacity duration-700 ${
-                                index === transitionIndex
+                                index === identityIndex
                                   ? "opacity-100 animate-zoomSlow"
                                   : "opacity-0"
                               }`}
@@ -657,20 +649,20 @@ const Body: React.FC = () => {
                               {isMalay ? "Projek" : "Project"}
                             </p>
                             <h4 className="text-sm font-bold text-white md:text-base">
-                              {transitionIdentityImages[transitionIndex]?.title}
+                              {currentIdentityImages[identityIndex]?.title}
                             </h4>
                           </div>
 
-                          {transitionIdentityImages.length > 1 && (
+                          {currentIdentityImages.length > 1 && (
                             <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-full bg-black/35 px-3 py-2 backdrop-blur-sm">
-                              {transitionIdentityImages.map((_, index) => (
+                              {currentIdentityImages.map((_, index) => (
                                 <button
                                   key={index}
                                   type="button"
-                                  onClick={() => setTransitionIndex(index)}
+                                  onClick={() => setIdentityIndex(index)}
                                   aria-label={isMalay ? `Pergi ke imej peralihan ${index + 1}` : `Go to transition image ${index + 1}`}
                                   className={`h-2 rounded-full transition-all ${
-                                    transitionIndex === index
+                                    identityIndex === index
                                       ? "w-5 bg-white"
                                       : "w-2 bg-white/60 hover:bg-white/80"
                                   }`}
