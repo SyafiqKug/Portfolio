@@ -396,6 +396,35 @@ html[data-theme="dark"] .portfolio-scroll .highlight-leadership .bg-violet-100 {
   color: #ddd6fe !important;
 }
 
+html[data-theme="dark"] .portfolio-scroll .project-detail-card {
+  background: #2a2b2e !important;
+  border-color: #4b5563 !important;
+}
+
+html[data-theme="dark"] .portfolio-scroll .project-detail-card:nth-child(1) {
+  background: #2b2238 !important;
+  border-color: #6d4fa3 !important;
+}
+
+html[data-theme="dark"] .portfolio-scroll .project-detail-card:nth-child(2) {
+  background: #20303a !important;
+  border-color: #3b82a5 !important;
+}
+
+html[data-theme="dark"] .portfolio-scroll .project-detail-card:nth-child(3) {
+  background: #3a281d !important;
+  border-color: #b45309 !important;
+}
+
+html[data-theme="dark"] .portfolio-scroll .project-detail-card .text-slate-800,
+html[data-theme="dark"] .portfolio-scroll .project-detail-card .text-slate-700 {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .portfolio-scroll .project-detail-card .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
 html[data-theme="dark"] .developer-activity .bg-white\/70 {
   background: rgba(42, 42, 42, 0.72) !important;
 }

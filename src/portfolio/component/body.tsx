@@ -15,6 +15,7 @@ import { FaGithub } from "react-icons/fa";
 import { RiSpeakFill } from "react-icons/ri";
 import SkillCloud from "@/component/skill";
 import IntegrationsPreview from "@/portfolio/component/integrations-preview";
+import ProjectsSection from "@/portfolio/component/projects-section";
 import { useLanguageMode } from "@/portfolio/language";
 
 const Body: React.FC = () => {
@@ -109,7 +110,7 @@ const Body: React.FC = () => {
   }, [isPaused, transitionImages.length]);
 
   return (
-    <div className="h-full w-full overflow-y-auto overflow-x-hidden scroll-smooth snap-y snap-mandatory">
+    <div className="portfolio-content-scroll h-full w-full overflow-y-auto overflow-x-hidden scroll-smooth snap-y snap-mandatory">
       <section
         id="home"
         className="relative snap-center min-h-screen w-full overflow-hidden bg-hero bg-cover bg-[position:70%_center] bg-no-repeat text-orange-200 sm:bg-[position:80%_center] md:bg-center"
@@ -594,7 +595,7 @@ const Body: React.FC = () => {
                   </div>
                 </div>
 
-                <div id="projects" className="flex flex-col gap-2 lg:flex-row">
+                <div className="flex flex-col gap-2 lg:flex-row">
                   {/* Text */}
                   <div className="w-full sm:w-1/3 md:w-1/4 rounded-2xl border border-slate-300 bg-white px-5 py-5 shadow-sm">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">
@@ -706,6 +707,7 @@ const Body: React.FC = () => {
           </div>
         </div>
       </section>
+      <ProjectsSection />
     </div>
   );
 };

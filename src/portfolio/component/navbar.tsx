@@ -116,7 +116,12 @@ const Navbar: React.FC = () => {
     setIsMobileMenuOpen(false);
 
     if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: "smooth" });
+      const scrollContainer = document.querySelector<HTMLElement>(".portfolio-content-scroll");
+      if (scrollContainer) {
+        scrollContainer.scrollTo({ top: projectsSection.offsetTop, behavior: "smooth" });
+      } else {
+        projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       setIsClickedAboutMe(false);
       setIsClickedProject(true);
     }
@@ -140,30 +145,33 @@ const Navbar: React.FC = () => {
 
   useEffect(() => {
     const aboutSection = document.getElementById("about");
-    const scrollContainer = document.querySelector(".portfolio-scroll");
+    const projectsSection = document.getElementById("projects");
+    const scrollContainer = document.querySelector<HTMLElement>(".portfolio-content-scroll");
 
-    if (!aboutSection || !scrollContainer) return;
+    if (!aboutSection || !projectsSection || !scrollContainer) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsClickedAboutMe(entry.isIntersecting);
-      },
-      {
-        // Observe scrolling inside your portfolio container
-        root: scrollContainer,
+    const updateActiveSection = () => {
+      const marker = scrollContainer.getBoundingClientRect().top + scrollContainer.clientHeight * 0.28;
+      const aboutRect = aboutSection.getBoundingClientRect();
+      const projectsRect = projectsSection.getBoundingClientRect();
+      const aboutActive = marker >= aboutRect.top && marker < aboutRect.bottom;
+      const projectsActive = marker >= projectsRect.top && marker < projectsRect.bottom;
 
-        // About Me becomes active when it enters this area
-        rootMargin: "-20% 0px -65% 0px",
+      setIsClickedAboutMe(aboutActive && !projectsActive);
+      setIsClickedProject(projectsActive);
+    };
 
-        // Do not require 50% of the entire section
-        threshold: 0,
-      },
-    );
-
-    observer.observe(aboutSection);
+    updateActiveSection();
+    scrollContainer.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("scroll", updateActiveSection, { passive: true, capture: true });
+    document.addEventListener("scroll", updateActiveSection, { passive: true, capture: true });
+    window.addEventListener("resize", updateActiveSection);
 
     return () => {
-      observer.disconnect();
+      scrollContainer.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scroll", updateActiveSection, true);
+      document.removeEventListener("scroll", updateActiveSection, true);
+      window.removeEventListener("resize", updateActiveSection);
     };
   }, []);
 
@@ -183,8 +191,8 @@ const Navbar: React.FC = () => {
     <div
       className={`${
         isClickedAboutMe
-          ? "fixed bg-gray-800 shadow-md shadow-gray-700"
-          : "absolute bg-gradient-to-b from-black from-20% to-transparent"
+          ? "fixed bg-[#202020] shadow-md shadow-black/40"
+          : "absolute bg-[#202020] shadow-md shadow-black/40"
       } portfolio-navbar top-0 left-0 z-50 w-full transition-all duration-300`}
     >
       <div className="flex w-full items-center justify-between px-6 py-2 sm:px-6 lg:px-10">
